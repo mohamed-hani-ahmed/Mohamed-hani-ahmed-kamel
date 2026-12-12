@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 14px; font-family: Arial, sans-serif; background: #f3f5f8; color: #222; }
+    h1 { text-align: center; font-size: 27px; margin: 0 0 20px; }
+    .form-wrap { max-width: 760px; margin: auto; background: white; padding: 22px; border: 1px solid #ccc; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #e9e9e9; text-align: left; }
+    th, td { border: 1px solid #aaa; padding: 10px; vertical-align: top; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; max-width: 440px; padding: 8px; border: 1px solid #999; border-radius: 3px; font: inherit;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    .choices label { display: inline-block; margin: 4px 12px 4px 0; }
+    .actions { text-align: center; padding-top: 15px; }
+    button { padding: 9px 22px; margin: 0 5px; cursor: pointer; }
+    .terms { text-align: center; font-size: 13px; padding-top: 14px; }
+    @media (max-width: 560px) { .form-wrap { padding: 10px; } th, td { padding: 7px; } }
+  </style>
+</head>
+<body>
+  <main class="form-wrap">
+    <h1>Registration</h1>
+    <form action="Thankyou.html" method="get">
+      <input type="hidden" name="user_id" value="1001">
+      <table>
+        <tr><th colspan="2">Personal Data</th></tr>
+        <tr><td><label for="firstName">First Name</label></td><td><input id="firstName" name="first_name" type="text" pattern="[A-Za-z ]+" title="Use letters only." required></td></tr>
+        <tr><td><label for="lastName">Last Name</label></td><td><input id="lastName" name="last_name" type="text" pattern="[A-Za-z ]+" title="Use letters only." required></td></tr>
+        <tr><td><label for="email">Email</label></td><td><input id="email" name="email" type="email" required></td></tr>
+        <tr><td><label for="password">Password</label></td><td><input id="password" name="password" type="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="At least 8 characters, including uppercase, lowercase, number and special character." required></td></tr>
+        <tr><td><label for="repeatPassword">Repeat Password</label></td><td><input id="repeatPassword" name="repeat_password" type="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="At least 8 characters, including uppercase, lowercase, number and special character." required></td></tr>
+        <tr><td><label for="picture">User Picture</label></td><td><input id="picture" name="picture" type="file" accept="image/*"></td></tr>
+        <tr><td>Gender</td><td class="choices"><label><input type="radio" name="gender" value="Male" required> Male</label><label><input type="radio" name="gender" value="Female"> Female</label></td></tr>
+        <tr><td><label for="faculty">Faculty</label></td><td><select id="faculty" name="faculty" required><option value="">Choose your faculty</option><option>Engineering</option><option>Computer Science</option><option>Business</option><option>Medicine</option><option>Other</option></select></td></tr>
+        <tr><td>Interests</td><td class="choices"><label><input type="checkbox" name="interests" value="Swimming"> Swimming</label><label><input type="checkbox" name="interests" value="Reading"> Reading</label><label><input type="checkbox" name="interests" value="Programming"> Programming</label><label><input type="checkbox" name="interests" value="Sports"> Sports</label></td></tr>
+        <tr><td><label for="about">About you</label></td><td><textarea id="about" name="about" placeholder="Write a few words about yourself"></textarea></td></tr>
+        <tr><td><label for="phone">Phone Number</label></td><td><input id="phone" name="phone" type="tel" pattern="01[0125][0-9]{8}" title="Enter an 11-digit Egyptian mobile number starting with 010, 011, 012 or 015." required></td></tr>
+        <tr><td><label for="gpa">GPA</label></td><td><input id="gpa" name="gpa" type="number" min="0" max="4" step="0.1" required></td></tr>
+        <tr><td><label for="dob">Date of Birth</label></td><td><input id="dob" name="date_of_birth" type="date"></td></tr>
+      </table>
+      <div class="terms"><label><input type="checkbox" name="agreement" required> I agreed to the <a href="terms.html" target="_blank" rel="noopener noreferrer">terms and conditions</a></label></div>
+      <div class="actions"><button type="submit">Submit</button><button type="reset">Reset</button></div>
+    </form>
+  </main>
+</body>
+</html>

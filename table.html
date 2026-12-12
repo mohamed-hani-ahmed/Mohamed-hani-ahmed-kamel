@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    body { font-family: "Times New Roman", serif; }
+    table { width: 260px; margin: 25px; border: 2px solid #777; padding: 5px; border-spacing: 7px; text-align: center; }
+    td, th { border: 1px solid #999; padding: 12px 7px; }
+    .green { background: green; }
+    .cairo { color: #c66; }
+  </style>
+</head>
+<body>
+  <table>
+    <tr><th colspan="2">name</th><th rowspan="2">Address</th></tr>
+    <tr><td>First</td><td>Last</td></tr>
+    <tr><td colspan="3" class="green">All the data is here</td></tr>
+    <tr><td rowspan="2" colspan="2">Hamada</td><td class="cairo">cairo</td></tr>
+    <tr><td>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis</td></tr>
+  </table>
+</body>
+</html>
